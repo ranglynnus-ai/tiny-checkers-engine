@@ -71,7 +71,7 @@ def E(bm,bk,wm,wk,s):
  v=0
  for bits,val,w,k in ((bm,100,0,0),(bk,170,0,1),(wm,100,1,0),(wk,170,1,1)):
   while bits:
-   x=bits&-bits;q=x.bit_length()-1;bits-=x;r=q//4;f=(q%4)*2+r%2;z=14-2*abs(r-3)-2*abs(f-3) if k else (r*6 if not w else (7-r)*6);v+=(-val-z if w else val+z)
+   x=bits&-bits;q=x.bit_length()-1;bits-=x;r=q//4;f=(q%4)*2+r%2;z=14-2*abs(r-3)-2*abs(f-3) if k else (r*7 if not w else (7-r)*7);v+=(-val-z if w else val+z)
  return v if s==0 else -v
 T={};N=[0]
 class X(Exception):pass
@@ -111,7 +111,7 @@ def H(b,seen):
   try:
    cb=None;cs=-10**9;al=-10**9
    for p,nb,n in sorted(m,key=lambda x:0 if x is best else 1):
-    v=-S(nb[0],nb[1],nb[2],nb[3],1-b[4],d-1,-10**9,-al,1)-20*seen.get(nb,0)
+    v=-S(nb[0],nb[1],nb[2],nb[3],1-b[4],d-1,-10**9,-al,1)-25*seen.get(nb,0)
     if v>cs:cs=v;cb=(p,nb,n)
     if v>al:al=v
    best=cb
