@@ -69,7 +69,7 @@ def M(b):
  return out
 def E(bm,bk,wm,wk,s):
  v=0
- for bits,val,w,k in ((bm,100,0,0),(bk,165,0,1),(wm,100,1,0),(wk,165,1,1)):
+ for bits,val,w,k in ((bm,100,0,0),(bk,170,0,1),(wm,100,1,0),(wk,170,1,1)):
   while bits:
    x=bits&-bits;q=x.bit_length()-1;bits-=x;r=q//4;f=(q%4)*2+r%2;z=14-2*abs(r-3)-2*abs(f-3) if k else (r*6 if not w else (7-r)*6);v+=(-val-z if w else val+z)
  return v if s==0 else -v
